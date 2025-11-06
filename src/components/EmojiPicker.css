@@ -1,0 +1,111 @@
+.emoji-picker {
+  position: absolute;
+  bottom: 60px;
+  left: 0;
+  width: 320px;
+  max-height: 400px;
+  background: var(--bg-primary);
+  border: 2px solid var(--border-color);
+  border-radius: 20px;
+  box-shadow: 0 10px 40px var(--shadow);
+  z-index: 1000;
+  animation: emojiPickerSlideUp 0.3s ease;
+  overflow: hidden;
+  transition: background var(--transition-speed) ease, border-color var(--transition-speed) ease;
+}
+
+@keyframes emojiPickerSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.emoji-picker-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.emoji-picker-close {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  line-height: 1;
+}
+
+.emoji-picker-close:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: rotate(90deg);
+}
+
+.emoji-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 8px;
+  padding: 16px;
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.emoji-item {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: var(--bg-secondary);
+  border-radius: 8px;
+  font-size: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.emoji-item:hover {
+  background: var(--accent-primary);
+  transform: scale(1.2);
+  box-shadow: 0 4px 12px var(--shadow);
+}
+
+.emoji-item:active {
+  transform: scale(0.9);
+}
+
+@media (max-width: 768px) {
+  .emoji-picker {
+    width: 280px;
+    max-height: 350px;
+  }
+
+  .emoji-picker-grid {
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    padding: 12px;
+  }
+
+  .emoji-item {
+    width: 32px;
+    height: 32px;
+    font-size: 18px;
+  }
+}
+
